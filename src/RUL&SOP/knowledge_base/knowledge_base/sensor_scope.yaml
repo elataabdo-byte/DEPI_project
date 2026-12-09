@@ -1,0 +1,32 @@
+# Sensor types per dataset, read by sop_resolver.py.
+#
+# A sensor type is "known" only when it is documented from a source (see sensor_notes.yaml).
+# A sensor that is not listed here has an UNKNOWN type, and its anomalies go to manual_review
+# until the maintenance owner confirms the type.
+#
+# Which sensor types an SOP covers is NOT written here. It is read from the label at the start
+# of each step inside the SOP file ("Pressure sensors:", "Temperature sensors:", "Current sensors:",
+# "All sensor types:"), so the SOP file is the only place to change.
+#
+# To add a new type: add its label to STEP_LABELS in sop_resolver.py and check_sops.py,
+# write steps with references for it in build_sops.py, then list the sensors of that type below.
+
+sensor_types:
+  metro:
+    basis: "REF-03 (UCI MetroPT-3) descriptions, recorded in sensor_notes.yaml"
+    sensors:
+      TP2: pressure
+      TP3: pressure
+      H1: pressure
+      DV_pressure: pressure
+      Reservoirs: pressure
+      Oil_temperature: temperature
+      Motor_current: current
+  pump:
+    basis: "No sensor description is documented (sensor_notes.yaml), so no type is recorded."
+    sensors: {}
+  iot:
+    basis: "REF-08 (dataset description) states that DHT_temp is ambient air temperature and water_temp is reservoir water temperature (sensor_notes.yaml). Only these two are recorded. water_level, pH, TDS and DHT_humidity have no recorded type: the description gives no sensor model for them, and the SOPs have no steps for pH, TDS, humidity or water level."
+    sensors:
+      water_temp: temperature
+      DHT_temp: temperature

@@ -1,0 +1,21 @@
+{
+  "index_file": "sop_faiss.index",
+  "metadata_file": "sop_metadata.json",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "index_type": "IndexFlatIP",
+  "similarity": "cosine_similarity_via_normalized_inner_product",
+  "vector_dimension": 384,
+  "document_count": 3,
+  "sop_ids": [
+    "SOP-DRIFT-01",
+    "SOP-SHIFT-01",
+    "SOP-SUDDEN-FAULT-01"
+  ],
+  "scenarios": [
+    "drift",
+    "shift",
+    "sudden_fault"
+  ],
+  "acceptance_threshold": null,
+  "note": "Retrieval candidates only. Similarity does not confirm equipment applicability or authorize execution of SOP steps."
+}

@@ -1,0 +1,46 @@
+sop_id: SOP-SUDDEN-FAULT-01
+title: "Verify the measurement chain after an abrupt signal change"
+scenario: sudden_fault
+when_to_use: >-
+  Anomaly window (prediction = 1) whose detected_scenario is sudden_fault, i.e. an abrupt change in the signal. This is
+  a measurement-chain verification procedure: it helps check whether the abrupt change comes from the sensor or
+  transmitter, its wiring and power, or its connection. It does not identify the root cause of the event. Steps are
+  grouped by sensor type: pressure (REF-01, a pressure-transmitter manual), temperature (REF-06, a
+  temperature-transmitter manual, and REF-02) and motor current (REF-07, a motor and drive troubleshooting note). Only
+  the steps for the type of the culprit sensor apply, plus the steps marked All sensor types. For a sensor whose type is
+  unknown (for example Pump sensor_XX) apply nothing until the maintenance owner confirms the type. The current steps
+  are measurements on an energized motor circuit; REF-07 states no safety rules, so the site electrical safety procedure
+  applies.
+steps:
+  - "Pressure sensors: Apply a known pressure and compare it with the transmitter's digital pressure reading. If they do not match, a digital trim is needed. [REF-01 §5.3.1, p.56]"
+  - "Pressure sensors: Compare the transmitter's reported analog output with the live analog output. If they do not match, an analog output trim is needed. [REF-01 §5.3.1, p.56]"
+  - "Pressure sensors: If the milliamp reading is zero: verify the terminal voltage is 10.5 to 42.4 Vdc at the signal terminals, check power-wire polarity and the connection to the signal terminals. [REF-01 §6.2.1, p.69]"
+  - "Pressure sensors: If the milliamp reading is erratic: check the power source for adequate voltage and current, check for external electrical interference, verify grounding, and verify the twisted-pair shield is grounded at one end only. [REF-01 §6.2.7, p.70]"
+  - "Pressure sensors: If the digital pressure reading is erratic: check for faulty equipment in the pressure line, check whether the transmitter is reacting to equipment switching on and off, and verify damping is set properly for the application. [REF-01 §6.2.6, p.70]"
+  - "Pressure sensors: If the transmitter does not respond to pressure changes: check for blocked impulse piping or manifold, confirm the pressure is within the 4 and 20 mA points, and confirm the transmitter is not in alarm, loop test, or multidrop mode. [REF-01 §6.2.4, p.70]"
+  - "Pressure sensors: Run an analog loop test to verify the transmitter output and the integrity of the loop. [REF-01 §2.10.2, p.27]"
+  - "Pressure sensors: When using a pressure source for a trim, use one that is at least four times more accurate than the transmitter. [REF-01 §5.4.2, pp.60-61]"
+  - "Temperature sensors: Check the sensor connections and continuity for an open or shorted sensor. [REF-06 §3.22, pp.145-152]"
+  - "Temperature sensors: Check the loop wiring for intermittent shorts, open circuits and multiple grounds, and check for adequate voltage at the transmitter. [REF-06 §3.22, pp.145-152]"
+  - "Temperature sensors: Verify the voltage at the transmitter power terminals is within the 12 to 42.4 Vdc input range and that the DC supply ripple is below two percent. [REF-06 §2.7, p.27]"
+  - "Temperature sensors: If the transmitter output is at an alarm level, compare it with the alarm limits (low alarm 3.50 to 3.75 mA, high alarm 21.0 to 23.0 mA) to see whether the transmitter has detected a sensor or electronics failure. [REF-06 §2.2.2, p.15]"
+  - "Temperature sensors: Check that the sensor and signal wiring shields are grounded as the manual shows; an ungrounded shield can make the transmitter lose communication or go into alarm. [REF-06 §2.8, pp.28-29]"
+  - "Temperature sensors: Check whether the change is a brief open-sensor event: Intermittent Sensor Detect is on by default and filters open-sensor conditions shorter than one update, and with it off a false temperature output is possible. [REF-06 §3.11.3, p.105]"
+  - "Temperature sensors: Compare the sensor with a NIST-traceable reference thermometer in the same water bath at two temperatures; the sensor must agree within its stated accuracy (for example 0.2 °C), otherwise consult the manufacturer. The source notes this check is not normally done in the field. [REF-02 §5.1, pp.6-7]"
+  - "Current sensors: Measure the supply voltage, current and frequency at the motor drive input and compare them with the nominal values. The source gives plus or minus 10 percent for voltage and within 0.5 Hz for frequency, and says current should never exceed the nameplate rating. [REF-07 'What are the nominal voltage, current, and frequency?']"
+  - "Current sensors: If the voltage is too low, check whether the local circuit is overloaded by comparing the measured current with the circuit breaker rating. [REF-07 'Evaluating the measurements']"
+  - "Current sensors: If the measurements are in range but the drive resets or breakers open, log power quality over a longer period to catch intermittent supply problems. [REF-07 'Evaluating the measurements']"
+  - "Current sensors: Calculate voltage unbalance (100 x the largest deviation from the three-phase average / the average). As little as 2 percent at the drive input can cause excessive current in one or more phases and trip the drive's overload protection. [REF-07 'Voltage and Current Unbalance']"
+  - "Current sensors: Calculate current unbalance the same way; for three-phase motors it should not exceed 10 percent. If current is unbalanced without voltage unbalance, look for another cause such as faulty insulation or a phase shorted to ground. [REF-07 'Voltage and Current Unbalance']"
+  - "All sensor types: Record the instrument, standards used, readings and personnel in the calibration log or project logbook. [REF-02 §7.0, p.15]"
+safety_note: >-
+  For pressure transmitters: follow all plant safety rules and procedures [REF-01 §6.4.1, p.76]. Do not remove the cover
+  in explosive atmospheres when the circuit is live [REF-01 §6.4, p.76]. Explosions could result in death or serious
+  injury [REF-01 p.2]. For temperature transmitters: do not remove the connection head cover in explosive atmospheres
+  when the circuit is live, use extreme caution when touching leads and terminals because electrical shock could cause
+  death or serious injury, and do not remove the thermowell while in operation [REF-06 p.2].
+source:
+  - "REF-01: Rosemount 3051P In-Line Pressure Transmitter with HART Protocol, Reference Manual 00809-0700-4001 Rev. AD (2024-04), §2.10.2, §5.3.1, §5.4.2, §6.2.1, §6.2.4, §6.2.6, §6.2.7, §6.4, §6.4.1"
+  - "REF-02: U.S. EPA Region 1, EQASOP-FieldCalibrat3 Rev. 3 (2017), §5.1, §7.0"
+  - "REF-06: Rosemount 3144P Temperature Transmitter, Reference Manual 00809-0100-4021 Rev. JD (2024-02), p.2, §2.2.2, §2.7, §2.8, §3.11.3, §3.22"
+  - "REF-07: Fluke, How to troubleshoot motors and drives, starting at the inputs (application note), sections on nominal values, evaluating measurements, and voltage and current unbalance"

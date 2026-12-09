@@ -1,0 +1,74 @@
+data_basis: "pump_diag_json.json (3171 windows), metro_diag_json.json (20051 windows), iot_diag_json.json (262 windows). Counts are computed from the files."
+
+decision_rule:
+  prediction_0: no_sop_needed
+  prediction_1_scenario_normal_or_empty: manual_review
+  prediction_1_no_sop_for_scenario: no_suitable_sop
+  prediction_1_sensor_type_unknown: manual_review (candidate SOP shown, no steps)
+  prediction_1_type_known_but_sop_has_no_steps_for_it: no_suitable_sop
+  prediction_1_type_known_equipment_not_confirmed: manual_review (candidate SOP shown, no steps)
+  prediction_1_type_known_confirmed_and_policy_approved: sop_found (steps of that sensor type plus the All sensor types steps)
+  sensor_used: "The first culprit sensor of the window (culprit_1_sensor)."
+
+anomaly_windows_by_scenario:
+  sudden_fault: {pump: 271, metro: 0, iot: 0}
+  shift: {pump: 26, metro: 11, iot: 0}
+  drift: {pump: 1, metro: 2, iot: 0}
+  normal: {pump: 36, metro: 1704, iot: 10}
+
+coverage:
+  - scenario: sudden_fault
+    sop_id: SOP-SUDDEN-FAULT-01
+    status: covered
+    sensor_types: {pressure: [REF-01], temperature: [REF-06, REF-02], current: [REF-07], all: [REF-02]}
+    caveat: "Measurement-chain verification, grouped by sensor type. It does not identify the cause of a fault. Pressure steps come from one pressure-transmitter model manual, temperature steps from one temperature-transmitter model manual, current steps from a manufacturer application note. None is specific to the Pump or to the metro compressor."
+  - scenario: shift
+    sop_id: SOP-SHIFT-01
+    status: covered
+    sensor_types: {pressure: [REF-01], temperature: [REF-06, REF-02], current: [REF-07], all: [REF-02]}
+    caveat: "Same caveat as sudden_fault."
+  - scenario: drift
+    sop_id: SOP-DRIFT-01
+    status: covered
+    sensor_types: {pressure: [REF-04, REF-05], temperature: [REF-06, REF-02], current: [REF-07], all: [REF-02]}
+    caveat: "Drift is read as a slow, continuous directional change in readings over time, with no assumed cause. Pressure steps inspect a compressed-air system (rail-transit standard and compressed-air fact sheet). It does not identify the cause, an air leak is only one possibility, and it is not specific to the Pump. Only 3 anomaly windows have this scenario in all data."
+
+gaps:
+  - scenario: drift_root_cause_determination
+    sop: none
+    reason: "No source gives a method to decide the cause of a drift from inspection results. SOP-DRIFT-01 lists checks only and does not name a cause."
+  - scenario: drift_historical_readings_review
+    sop: none
+    reason: "Reviewing historical pressure readings to confirm a gradual change is a data-analysis step. No maintenance source describes it, so it is not written as a step."
+  - scenario: single_noise
+    in_outputs: "pump only: 1 window, prediction 0"
+    sop: none
+    reason: "No prediction=1 window has this scenario and no reliable source was found. If it appears with prediction=1 the result is no_suitable_sop."
+  - scenario: repeated_noise
+    in_outputs: "pump only: 1 window, prediction 0"
+    sop: none
+    reason: "Same reason."
+  - scenario: any_new_scenario_name
+    sop: none
+    reason: "A scenario name not listed here returns no_suitable_sop until an SOP is written for it."
+
+limits:
+  - "The SOPs are verification and inspection procedures, grouped by sensor type. None of them is fault diagnosis."
+  - "No source specific to the Pump or to the metro air compressor was found. Pressure steps: REF-01 (one transmitter model), REF-04 and REF-05 (compressed air). Temperature steps: REF-06 (one transmitter model) and REF-02. Current steps: REF-07 (a manufacturer note). All sensor types steps: REF-02 (a water-quality field-instrument SOP, used only for its general principles)."
+  - "Sensor types not yet covered (for example vibration, flow, pH, humidity, water level) have no steps. A window whose culprit sensor has such a type gets no_suitable_sop. Adding a type needs references first."
+  - "Current steps assume access to three-phase measurements; Motor_current in the metro dataset is one phase only (REF-03)."
+  - "REF-06 section 3.22 and REF-07 have not been cross-checked by a human reader (see references.yaml)."
+  - "Mapping the scenario names to the procedures is a classification decision, not a statement in the sources. It needs confirmation from the Diagnosis owner."
+  - "Dataset 3 (iot) has zero windows eligible for an SOP. All 10 anomaly windows have scenario normal, so all of them are manual_review whatever the sensor (water_level 4, water_temp 3, DHT_temp 3)."
+  - "iot: water_temp and DHT_temp have the type temperature (REF-08), but most temperature steps assume a 4-20 mA HART transmitter (REF-06) and do not fit a DHT sensor or a water probe. Their equipment confirmations are active as project-team pilot confirmations, with this mismatch accepted for the pilot. water_level, pH, TDS and DHT_humidity have no recorded type, so a window with a scenario on them would be manual_review (sensor_type_unknown). A window with a scenario on water_temp or DHT_temp would be sop_found."
+  - "The SOPs fit Pump less than Metro because the Pump sensor types are unknown."
+  - "sop_found needs the sensor type known, a maintenance-owner confirmation for that dataset and sensor (equipment_confirmations.yaml) and retrieval_acceptance_approved: true. Pilot confirmations exist for metro (shift and drift SOPs, 7 sensors) and are marked as project-team pilot confirmations, not a maintenance-owner sign-off. Pump and iot get no steps."
+
+review:
+  automated_checks: "Every step carries a sensor-type label and a reference that exists in references.yaml, every SOP has exactly the seven template fields, sensor_scope.yaml types all have steps in every SOP, and the files match build_sops.py."
+  source_check: "REF-01 and REF-02 (sections 4.0, 5.1, 6.0, 7.0) were matched against the PDFs. REF-04 and REF-05 were checked by fetching the PDFs. REF-06 pages 2 to 105 were read; section 3.22 was only confirmed through its table-of-contents entry and Emerson's published troubleshooting table. REF-07 is a web page read in full for the three sections used. No human reader has cross-checked REF-04, REF-05, REF-06 or REF-07."
+  human_engineering_review: false
+  sops_checked:
+    - {sop_id: SOP-SUDDEN-FAULT-01, scenario_matches_sop: true, every_step_has_source: true}
+    - {sop_id: SOP-SHIFT-01, scenario_matches_sop: true, every_step_has_source: true}
+    - {sop_id: SOP-DRIFT-01, scenario_matches_sop: true_under_the_definition_above, every_step_has_source: true}

@@ -1,0 +1,24 @@
+sop_id: SOP-XXXX-NN
+title: ""
+scenario: ""
+when_to_use: ""
+steps:
+  - "Pressure sensors: <step text> [REF-01 §x.x, p.NN]"
+safety_note: null
+source:
+  - "REF-01: <title>, §x.x"
+field_rules:
+  sop_id: "Stable unique identifier, for example SOP-SHIFT-01. Must match the file name."
+  title: "Short and clear."
+  scenario: "Exact detected_scenario value from the Diagnosis output."
+  when_to_use: "The case the procedure applies to, and what it does not claim."
+  steps: "Ordered list. Every step starts with a sensor-type label (Pressure sensors:, Temperature sensors:, Current sensors: or All sensor types:) and ends with a reference from references.yaml. A step without a source is removed."
+  safety_note: "Only if the source states it, with the reference. Otherwise null. Never invented."
+  source: "List of references from references.yaml with section numbers."
+writing_rules:
+  - "One SOP per scenario. It holds the steps of every sensor type, each step labelled with its type. The code shows a window only the steps of its culprit sensor's type plus the All sensor types steps."
+  - "A step is labelled with a sensor type only if its source is about that type of sensor. A general principle (check against a standard, keep records) is labelled All sensor types."
+  - "A documented procedure and a mere suggestion are never mixed in one list. Unconfirmed content is not written as an instruction."
+  - "An SOP does not claim to identify the cause of a fault unless its source proves it."
+  - "Content is written in English, the language of the sources and of the queries."
+  - "The scenario lives inside the SOP itself. There is no external mapping."

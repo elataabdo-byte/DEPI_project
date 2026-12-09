@@ -1,0 +1,78 @@
+pump:
+  dataset_id: pump
+  sensor_function_status: none_documented
+  note: "Sensors are identifiers only (sensor_XX). No description or source confirms the function of any sensor, so none is recorded. The Diagnosis files contain sensor_00 to sensor_14 and sensor_16 to sensor_51 (51 sensors). sensor_15 is absent from the files (observation only, no explanation)."
+  sensors: "sensor_00 .. sensor_51 (without sensor_15)"
+  function: null
+  verified: false
+  open_question: "Is there an official description of the Pump sensors, and why is sensor_15 absent?"
+
+metro:
+  dataset_id: metro
+  sensor_function_status: partially_documented
+  source: REF-03
+  note: "Descriptions come from the UCI MetroPT-3 page (air production unit, APU, of a metro train in Porto). Names in the Diagnosis files match the original dataset. The original dataset has 15 signals (7 analog, 8 digital). The Diagnosis files contain only the 7 analog ones."
+  sensors:
+    - name: TP2
+      measures: "Pressure on the compressor"
+      unit: bar
+      verified: true
+    - name: TP3
+      measures: "Pressure generated at the pneumatic panel"
+      unit: bar
+      verified: true
+    - name: H1
+      measures: "Pressure drop when the cyclonic separator filter discharges"
+      unit: bar
+      verified: true
+      note: "The MetroPT2 paper (arXiv 2207.05466) describes H1 differently (a valve activated when the command pressure switch reads above 10.2 bar). The UCI description is used and the disagreement is recorded."
+    - name: DV_pressure
+      measures: "Pressure drop when the tower air dryers discharge; zero means the compressor is under load"
+      unit: bar
+      verified: true
+      note: "Written as DV pressure on UCI and as DV_pressure in the Diagnosis files."
+    - name: Reservoirs
+      measures: "Downstream reservoir pressure, expected to be close to TP3"
+      unit: bar
+      verified: true
+      note: "Single source (UCI). The MetroPT2 paper does not describe it."
+    - name: Oil_temperature
+      measures: "Compressor oil temperature"
+      unit: "°C"
+      verified: true
+    - name: Motor_current
+      measures: "Current of one phase of the three-phase motor (about 0 A off, 4 A offloaded, 7 A under load, 9 A at start)"
+      unit: A
+      verified: true
+  data_caveat: "Sensor values in the Diagnosis files (for example TP2 = -0.3584) look standardized rather than in original units. This is an inference from the shape of the values and is not confirmed. The units above belong to the original dataset."
+  not_covered: "The Metro Diagnosis files do not contain the digital signals (COMP, DV_eletric, Towers, MPG, LPS, Pressure_switch, Oil_level, Caudal_impulses), so there are no notes for them."
+
+iot:
+  dataset_id: iot
+  sensor_function_status: partially_documented
+  source: REF-08
+  note: "Dataset 3 has no ground truth. The dataset description (REF-08) documents what DHT_temp and water_temp measure. It gives no sensor models. The meanings of the other columns are inferred from names only and stay unconfirmed. All iot anomalies have detected_scenario normal, so they go to manual_review before the sensor type is looked at."
+  sensors:
+    - name: DHT_temp
+      measures: "Ambient air temperature measured near the reservoir (DHT-family sensor)"
+      unit: "°C"
+      verified: true
+      note: "Single source (REF-08). Model not stated (DHT11 or DHT22)."
+    - name: water_temp
+      measures: "Water temperature of the reservoir"
+      unit: "°C"
+      verified: true
+      note: "Single source (REF-08). The sensor family is not named."
+  sensors_unconfirmed:
+    - name: pH
+      inferred_meaning: "acidity of the water (inferred from the name; REF-08 also says nutrient-solution pH)"
+    - name: TDS
+      inferred_meaning: "total dissolved solids, ppm (REF-08 gives the meaning; no sensor model, no SOP steps)"
+    - name: water_level
+      inferred_meaning: "discrete level indicator 0 to 3 (REF-08); sensor type not stated, so it stays an unknown type and goes to manual review"
+    - name: DHT_humidity
+      inferred_meaning: "ambient relative humidity (REF-08); no SOP steps exist for humidity"
+  verified: false
+  use_in_sop: "temperature only (water_temp, DHT_temp), and only after an equipment confirmation. See equipment_confirmations.yaml."
+
+types_file: "The sensor type used by the code (pressure, temperature, current) is recorded in sensor_scope.yaml, one entry per documented sensor. This file holds the descriptions and sources."

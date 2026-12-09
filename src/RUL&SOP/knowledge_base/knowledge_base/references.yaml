@@ -1,0 +1,159 @@
+references:
+  - ref_id: REF-01
+    type: manufacturer_manual
+    title: "Rosemount 3051P In-Line Pressure Transmitter with HART Protocol - Reference Manual"
+    publisher: Emerson
+    document_number: "00809-0700-4001, Rev. AD"
+    date: "2024-04"
+    url: https://emerson.com/documents/automation/reference-manual-rosemount-3051p-in-line-pressure-transmitter-en-585900.pdf
+    sections_used:
+      - "2.10.2 Performing an analog loop test (p.27)"
+      - "5.2 Recommended calibration tasks (p.55)"
+      - "5.3.1 Determining necessary sensor trims (p.56)"
+      - "5.4.1 / 5.4.2 Sensor trim, zero trim (pp.58-61)"
+      - "6.2.1 - 6.2.7 Troubleshooting for 4-20 mA output (pp.69-70)"
+      - "6.4 / 6.4.1 Disassembly, removing from service (p.76) and safety messages (p.2)"
+    used_for: "Measurement-chain verification steps for a pressure transmitter in SOP-SUDDEN-FAULT-01 and SOP-SHIFT-01 (pressure sensors only)"
+    verified_against_source_pdf: true
+    limitations:
+      - "The manual covers one pressure transmitter model (3051P). It does not cover temperature sensors or Pump sensors of unknown type."
+      - "The manual gives no fixed calibration interval and no drift specification. Section 5.3.2 only describes a method to calculate the interval."
+      - "The manual does not use the scenario names sudden_fault, shift or drift. Mapping a scenario to a procedure is a classification decision, not a statement in the manual."
+
+  - ref_id: REF-02
+    type: official_sop
+    title: "Standard Operating Procedure: Calibration of Field Instruments (temperature, pH, DO, conductivity, ORP, turbidity)"
+    publisher: "U.S. EPA Region 1, Quality Assurance Unit"
+    document_number: "EQASOP-FieldCalibrat3, Rev. 3"
+    date: "2017-03-23 (original 1998-06-03)"
+    url: https://19january2021snapshot.epa.gov/sites/static/files/2017-11/documents/eqasop-fieldcalibrat3.pdf
+    sections_used:
+      - "4.0 Frequency of calibration, mid-day recalibration (p.5)"
+      - "6.0 Post calibration check and qualifying data (pp.14-15)"
+      - "5.1 Temperature: accuracy check against a NIST-traceable thermometer (pp.6-7)"
+      - "7.0 Data management and records management (p.15)"
+    used_for: "Check against a standard, qualify data and measure drift after calibration (all sensor types); temperature accuracy check (temperature sensors); keep records (all SOPs)"
+    verified_against_source_pdf: true
+    limitations:
+      - "The procedure is for water-quality field instruments, not for metro compressor sensors or Pump sensors."
+      - "Its default acceptance criteria (pH, conductivity and others) are for water-quality instruments and must not be applied to other sensors."
+      - "It has no direct link to Dataset 3 (iot), which has no ground truth and no scenario other than normal."
+
+  - ref_id: REF-03
+    type: dataset_documentation
+    title: "MetroPT-3 Dataset (UCI Machine Learning Repository)"
+    authors: "Davari, N.; Veloso, B.; Ribeiro, R.; Gama, J."
+    date: "2021"
+    doi: "10.24432/C5VW3R"
+    url: https://archive.ics.uci.edu/dataset/791/metropt+3+dataset
+    license: "CC BY 4.0"
+    used_for: "sensor_notes.yaml only (description of Metro sensors). Not a source of maintenance procedures."
+    limitations:
+      - "The page gives the sampling rate as both 1 Hz and 0.1 Hz."
+      - "The Reservoirs description appears only on the UCI page. The MetroPT2 paper (arXiv 2207.05466) does not describe it."
+
+  - ref_id: REF-08
+    type: dataset_documentation
+    title: "Hydroponic IoT Sensor & Actuator Logs (Raw) - dataset description (Column Dictionary)"
+    date: "dataset collected 2023-11-26 to 2023-12-26"
+    url: null
+    used_for: "sensor_notes.yaml and sensor_scope.yaml only (what water_temp and DHT_temp measure). Not a source of maintenance procedures."
+    limitations:
+      - "The description text was supplied by the project owner. The page URL was not recorded."
+      - "It names the sensor families (pH, TDS, water-level, DHT) but gives no sensor models. DHT11 or DHT22 is not stated, and the water_temp sensor is not named at all."
+      - "It does not say what water_level (0 to 3) is measured with, so no type is recorded for water_level."
+
+  - ref_id: REF-04
+    type: industry_fact_sheet
+    title: "Compressed Air System Leaks - Compressed Air Systems Fact Sheet #7 (Improving Compressed Air System Performance: A Sourcebook for Industry)"
+    publisher: "Compressed Air Challenge (document hosted at compressedairchallenge.org)"
+    date: "2026-05, Rev. 1"
+    url: https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf
+    sections_used:
+      - "Leakage estimation by load/unload time or by pressure drop P1 to P2 (pp.F7-1 to F7-2)"
+      - "Leakage guideline below 10% in a well-maintained system (p.F7-2)"
+      - "Leak detection with ultrasonic detector or soapy water, pressure regulators as a leak source (pp.F7-1 to F7-2)"
+      - "Leak repair (p.F7-2)"
+      - "Isolating unused equipment, re-evaluating the compressor control system (p.F7-3)"
+    used_for: "Leakage inspection steps in SOP-DRIFT-01"
+    verification_note: "Content and page labels were checked by fetching the PDF. A human reader has not cross-checked them yet."
+    limitations:
+      - "General industrial compressed-air guidance. It is not specific to the Metro air production unit or to the Pump."
+      - "The 10% figure is a guideline for a well-maintained system, not a fault threshold."
+      - "It does not describe compressor performance checks and does not mention control valves."
+      - "It does not use the scenario name drift. Mapping drift to this procedure is a classification decision."
+
+  - ref_id: REF-05
+    type: industry_standard
+    title: "Air Supply and Air Storage Systems Periodic Inspection and Maintenance"
+    publisher: "APTA (American Public Transportation Association)"
+    document_number: "APTA RT-VIM-S-003-02, Rev 3 (the cover page number; the PDF file name reads 003-12)"
+    date: "2017-12-06"
+    url: https://www.apta.com/wp-content/uploads/Standards_Documents/APTA-RT-VIM-S-003-12-Rev-3.pdf
+    sections_used:
+      - "2 Requirements, warning on de-pressurizing and eye protection (p.1)"
+      - "2.3 Safety / personal protective equipment (p.2)"
+      - "2.5.1 Air system compressors: functional check, cut-in/cut-out settings, rate test, unloaders, drain valves, dryer control valves (pp.2-3)"
+      - "2.5.2 Air reservoirs, 2.5.3 Air piping and hoses: leakage checks (p.3)"
+    used_for: "Compressor, valve and leakage inspection steps and the safety note in SOP-DRIFT-01"
+    verification_note: "Content and page numbers were checked by fetching the PDF. A human reader has not cross-checked them yet."
+    limitations:
+      - "Written for rail transit vehicles. It is not specific to the Pump."
+      - "It does not address pressure regulators and does not name pressure switches."
+      - "It does not use the scenario name drift. Mapping drift to this procedure is a classification decision."
+
+  - ref_id: REF-06
+    type: manufacturer_manual
+    title: "Rosemount 3144P Temperature Transmitter with Rosemount X-well Technology - Reference Manual"
+    publisher: Emerson
+    document_number: "00809-0100-4021, Rev JD"
+    date: "2024-02"
+    url: https://s1-live.emerson.com/documents/automation/manual-rosemount-3144p-temperature-transmitter-en-104720.pdf
+    sections_used:
+      - "Safety messages (p.2)"
+      - "2.1.2 Electrical, 2.1.3 Temperature effects (p.11)"
+      - "2.2.2 Set switches: alarm values (p.15)"
+      - "2.3 Mounting: inspect for moisture and corrosion (p.16)"
+      - "2.6 RTD or ohm inputs, lead wire resistance (p.27)"
+      - "2.7 Power supply (p.27)"
+      - "2.8 Grounding, sensor shielding (pp.28-29)"
+      - "3.7.3 Change type and connections (p.45)"
+      - "3.7.7 2-wire RTD offset (p.47)"
+      - "Sensor Drift Alert configuration, inside 3.7 (pp.85-86)"
+      - "3.11.3 / 3.11.4 Intermittent Sensor Detect (p.105)"
+      - "3.22 Troubleshooting (starts p.145)"
+    used_for: "Measurement-chain verification steps for a temperature transmitter (RTD or thermocouple) in SOP-SUDDEN-FAULT-01, SOP-SHIFT-01 and SOP-DRIFT-01"
+    verified_against_source_pdf: partial
+    verification_note: "Pages 2 to 105 were read from the PDF text and the page numbers above come from the page footers. The troubleshooting section (3.22) was confirmed by its table-of-contents entry and by Emerson's published troubleshooting table (open-sensor check, loop wiring, intermittent shorts, adequate voltage); its pages were not read one by one. A human reader must cross-check 3.22 before the steps that cite it are used."
+    limitations:
+      - "The manual covers one temperature transmitter model (3144P). It does not cover pressure sensors, motor-current measurement or Pump sensors of unknown type."
+      - "It describes the transmitter and its sensor wiring. It says nothing about oil or compressor temperature limits, so it gives no acceptance threshold for a reading."
+      - "The Sensor Drift Alert needs two sensors on one transmitter. It is written as a check to run only if the installation has them."
+      - "The manual does not use the scenario names sudden_fault, shift or drift. Mapping a scenario to a procedure is a classification decision."
+
+  - ref_id: REF-07
+    type: manufacturer_application_note
+    title: "How to troubleshoot motors and drives, starting at the inputs (application note)"
+    publisher: Fluke Corporation
+    date: "web page, copyright 2026 on the page; no publication date or page numbers"
+    url: https://www.fluke.com/en-us/learn/blog/motors-drives-pumps-compressors/how-to-troubleshoot-motors-and-drives-starting-at-the-inputs
+    sections_used:
+      - "What are the nominal voltage, current, and frequency?"
+      - "Evaluating the measurements"
+      - "Voltage and Current Unbalance"
+    used_for: "Motor-current verification steps (three-phase motor and drive) in SOP-SUDDEN-FAULT-01, SOP-SHIFT-01 and SOP-DRIFT-01"
+    verified_against_source_pdf: false
+    verification_note: "The page text was fetched and the three sections above were read. It is a manufacturer application note on a web page, not a standards document or a service manual. Steps are cited by section heading because the page has no page numbers. A human reader should confirm it is acceptable as a source."
+    limitations:
+      - "It is about three-phase motors and drives. The source states that it does not translate well to single-phase motors."
+      - "It is a general guide, not specific to the metro compressor motor."
+      - "The figures it gives (10 percent current unbalance, plus or minus 10 percent voltage, 0.5 Hz) are rules of thumb stated in the note, not limits for a specific motor. The motor nameplate rating is the reference for current."
+      - "It states no safety rules. Measurements on a live motor circuit must follow the site electrical safety procedure, which is not taken from this source."
+      - "It does not use the scenario names sudden_fault, shift or drift."
+
+sources_checked_but_not_used:
+  - "Blog and training sites about transmitter troubleshooting (automationforum, instrumentationtools, industrialmonitordirect): not a manufacturer manual or official reference."
+  - "Rosemount 2051 manual: the troubleshooting tables were not reached when reading it."
+  - "Siemens technical paper 'Troubleshooting Induction Motors' (W. R. Finley): found in search results but the PDF could not be opened (the link redirected to the Siemens home page), so it was not read and not used."
+  - "Rosemount 3144S and Rosemount 248 manuals: seen only as search excerpts, not used. REF-06 covers the 3144P."
+  - "Kaggle Pump Sensor Data: no official sensor description exists."

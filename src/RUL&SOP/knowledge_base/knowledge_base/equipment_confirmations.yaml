@@ -1,0 +1,127 @@
+# Confirmations, read by sop_resolver.py.
+#
+# sop_found needs BOTH of these:
+#   1. a confirmation below for the exact (dataset_id, sensor, sop_id), and
+#   2. retrieval_acceptance_approved: true.
+#
+# PILOT STATUS (grant project, not deployed): these confirmations were made by the project team for the
+# pilot. They are NOT a sign-off by the maintenance owner of the physical equipment. The SOP references are
+# generic model manuals, not the metro compressor itself. Replace them with a maintenance-owner confirmation
+# before any production use.
+#
+# Scope: metro only, the scenarios that have an SOP and appear in the data (shift, drift).
+# Not confirmed on purpose: pump (sensor types unknown), iot (all anomalies are scenario normal; water_level
+# has no documented type), and SOP-SUDDEN-FAULT-01 (no metro window has this scenario).
+
+retrieval_acceptance_approved: true
+
+# IOT (active, pilot): water_temp and DHT_temp are confirmed at the end of this file, the same pilot status as metro.
+# Known mismatch, accepted by the project team for the pilot: most temperature steps in the SOPs are written for a
+# 4-20 mA HART transmitter (Rosemount 3144P, REF-06: loop voltage, alarm mA levels, terminal compartment). A DHT
+# sensor and a water probe on an Arduino/ESP board have none of that, so some steps will not apply to them. Fix by
+# splitting the temperature steps by equipment, or remove these confirmations. water_level stays unconfirmed: it
+# has no recorded type. In the current data all iot anomalies have scenario normal, so none of this is used yet.
+
+confirmations:
+  - dataset_id: metro
+    sensor: TP2
+    sop_id: SOP-SHIFT-01
+    confirmed_by: "Predictive maintenance project team (grant pilot), pilot confirmation, not a maintenance-owner sign-off"
+    date: "2026-11-26"
+  - dataset_id: metro
+    sensor: TP3
+    sop_id: SOP-SHIFT-01
+    confirmed_by: "Predictive maintenance project team (grant pilot), pilot confirmation, not a maintenance-owner sign-off"
+    date: "2026-11-26"
+  - dataset_id: metro
+    sensor: H1
+    sop_id: SOP-SHIFT-01
+    confirmed_by: "Predictive maintenance project team (grant pilot), pilot confirmation, not a maintenance-owner sign-off"
+    date: "2026-11-26"
+  - dataset_id: metro
+    sensor: DV_pressure
+    sop_id: SOP-SHIFT-01
+    confirmed_by: "Predictive maintenance project team (grant pilot), pilot confirmation, not a maintenance-owner sign-off"
+    date: "2026-11-26"
+  - dataset_id: metro
+    sensor: Reservoirs
+    sop_id: SOP-SHIFT-01
+    confirmed_by: "Predictive maintenance project team (grant pilot), pilot confirmation, not a maintenance-owner sign-off"
+    date: "2026-11-26"
+  - dataset_id: metro
+    sensor: Oil_temperature
+    sop_id: SOP-SHIFT-01
+    confirmed_by: "Predictive maintenance project team (grant pilot), pilot confirmation, not a maintenance-owner sign-off"
+    date: "2026-11-26"
+  - dataset_id: metro
+    sensor: Motor_current
+    sop_id: SOP-SHIFT-01
+    confirmed_by: "Predictive maintenance project team (grant pilot), pilot confirmation, not a maintenance-owner sign-off"
+    date: "2026-11-26"
+  - dataset_id: metro
+    sensor: TP2
+    sop_id: SOP-DRIFT-01
+    confirmed_by: "Predictive maintenance project team (grant pilot), pilot confirmation, not a maintenance-owner sign-off"
+    date: "2026-11-26"
+  - dataset_id: metro
+    sensor: TP3
+    sop_id: SOP-DRIFT-01
+    confirmed_by: "Predictive maintenance project team (grant pilot), pilot confirmation, not a maintenance-owner sign-off"
+    date: "2026-11-26"
+  - dataset_id: metro
+    sensor: H1
+    sop_id: SOP-DRIFT-01
+    confirmed_by: "Predictive maintenance project team (grant pilot), pilot confirmation, not a maintenance-owner sign-off"
+    date: "2026-11-26"
+  - dataset_id: metro
+    sensor: DV_pressure
+    sop_id: SOP-DRIFT-01
+    confirmed_by: "Predictive maintenance project team (grant pilot), pilot confirmation, not a maintenance-owner sign-off"
+    date: "2026-11-26"
+  - dataset_id: metro
+    sensor: Reservoirs
+    sop_id: SOP-DRIFT-01
+    confirmed_by: "Predictive maintenance project team (grant pilot), pilot confirmation, not a maintenance-owner sign-off"
+    date: "2026-11-26"
+  - dataset_id: metro
+    sensor: Oil_temperature
+    sop_id: SOP-DRIFT-01
+    confirmed_by: "Predictive maintenance project team (grant pilot), pilot confirmation, not a maintenance-owner sign-off"
+    date: "2026-11-26"
+  - dataset_id: metro
+    sensor: Motor_current
+    sop_id: SOP-DRIFT-01
+    confirmed_by: "Predictive maintenance project team (grant pilot), pilot confirmation, not a maintenance-owner sign-off"
+    date: "2026-11-26"
+
+# --- iot confirmations (pilot) ---
+  - dataset_id: iot
+    sensor: water_temp
+    sop_id: SOP-SHIFT-01
+    confirmed_by: "Predictive maintenance project team (grant pilot), pilot confirmation, not a maintenance-owner sign-off"
+    date: "2026-11-26"
+  - dataset_id: iot
+    sensor: water_temp
+    sop_id: SOP-DRIFT-01
+    confirmed_by: "Predictive maintenance project team (grant pilot), pilot confirmation, not a maintenance-owner sign-off"
+    date: "2026-11-26"
+  - dataset_id: iot
+    sensor: water_temp
+    sop_id: SOP-SUDDEN-FAULT-01
+    confirmed_by: "Predictive maintenance project team (grant pilot), pilot confirmation, not a maintenance-owner sign-off"
+    date: "2026-11-26"
+  - dataset_id: iot
+    sensor: DHT_temp
+    sop_id: SOP-SHIFT-01
+    confirmed_by: "Predictive maintenance project team (grant pilot), pilot confirmation, not a maintenance-owner sign-off"
+    date: "2026-11-26"
+  - dataset_id: iot
+    sensor: DHT_temp
+    sop_id: SOP-DRIFT-01
+    confirmed_by: "Predictive maintenance project team (grant pilot), pilot confirmation, not a maintenance-owner sign-off"
+    date: "2026-11-26"
+  - dataset_id: iot
+    sensor: DHT_temp
+    sop_id: SOP-SUDDEN-FAULT-01
+    confirmed_by: "Predictive maintenance project team (grant pilot), pilot confirmation, not a maintenance-owner sign-off"
+    date: "2026-11-26"
