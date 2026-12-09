@@ -1,7 +1,4 @@
-"""
-End-to-End Pipeline Orchestrator.
-Runs all stages sequentially for a given dataset configuration.
-"""
+ 
 import logging
 import sys
 from pathlib import Path
