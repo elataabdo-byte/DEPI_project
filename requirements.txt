@@ -1,0 +1,11 @@
+
+numpy
+pandas
+scipy
+pyarrow
+scikit-learn
+tensorflow
+joblib
+matplotlib
+plotly
+streamlit
