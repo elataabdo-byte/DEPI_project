@@ -60,16 +60,13 @@ Rather than being a single model or a single application, Sentinel is an integra
 | **Data preparation** | Loading, cleaning, missing-value handling, sensor feature selection, windowing, time-based splitting, baseline analysis | Stage 1 |
 | **Anomaly detection** | LSTM Autoencoder with reconstruction-error thresholding | Stage 2 |
 | **Scenario identification** | Identification of abnormal scenarios from detection output | Stage 2 |
-| **Fault diagnosis** | Mapping detected scenarios to structured diagnostic results | Stage 3 |
+| **diagnosis** | Mapping detected scenarios to structured diagnostic results | Stage 3 |
 | **RUL estimation** | Estimation based on reconstruction-error trends | Stage 4 |
 | **SOP recommendations** | SOP resolution backed by a structured Knowledge Base | Stage 4 |
 | **Simulated streaming** | Row-by-row dataset replay with a rolling buffer | Streaming |
 | **Interactive dashboard** | Streamlit interface for monitoring and presentation | Application |
 | **Email alerting** | HTML and plain-text alerts via Brevo API or Gmail SMTP | Stage 5 |
 
-> **Note:** Components are labeled according to their documented status. See [Implementation Status](#13-implementation-status) for the distinction between implemented, proposed, and planned functionality.
-
----
 
 ## 3. Supported Industrial Datasets
 
