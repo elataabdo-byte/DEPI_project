@@ -11,7 +11,6 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white)
 ![Plotly](https://img.shields.io/badge/Plotly-Visualization-3F4F75?logo=plotly&logoColor=white)
-![License](https://img.shields.io/badge/License-Not%20yet%20specified-lightgrey)
 
 </div>
 
@@ -34,7 +33,6 @@
 13. [Implementation Status](#13-implementation-status)
 14. [Limitations and Future Improvements](#14-limitations-and-future-improvements)
 15. [Contributors](#15-contributors)
-16. [License](#16-license)
 
 ---
 
@@ -60,7 +58,7 @@ Rather than being a single model or a single application, Sentinel is an integra
 | **Data preparation** | Loading, cleaning, missing-value handling, sensor feature selection, windowing, time-based splitting, baseline analysis | Stage 1 |
 | **Anomaly detection** | LSTM Autoencoder with reconstruction-error thresholding | Stage 2 |
 | **Scenario identification** | Identification of abnormal scenarios from detection output | Stage 2 |
-| **diagnosis** | Mapping detected scenarios to structured diagnostic results | Stage 3 |
+| **Diagnosis** | Mapping detected scenarios to structured diagnostic results | Stage 3 |
 | **RUL estimation** | Estimation based on reconstruction-error trends | Stage 4 |
 | **SOP recommendations** | SOP resolution backed by a structured Knowledge Base | Stage 4 |
 | **Simulated streaming** | Row-by-row dataset replay with a rolling buffer | Streaming |
@@ -252,35 +250,35 @@ flowchart LR
 ```text
 DEPI_project/
 │
-├── configs/                  # One JSON configuration per dataset
+├── configs/                    # One JSON configuration per dataset
 │   ├── pump.json
 │   ├── iot.json
 │   └── metro.json
 │
-├── src/                      # ML pipeline stages
-│   ├── common/               # Shared configuration, contracts, paths, I/O
-│   ├── /               # Data preparation
-│   ├── stage2/               # LSTM Autoencoder and anomaly detection
-│   ├── stage3/               # Fault diagnosis
-│   ├── stage4/               # RUL estimation, SOP resolution, knowledge base
-│   ├── streaming/            # Rolling buffer and dataset replay
-│   └── pipeline.py           # Runs the pipeline on all datasets
+├── src/                        # ML pipeline stages
+│   ├── common/                 # Shared configuration, contracts, paths, I/O
+│   ├── data_preparation/       # Data preparation
+│   ├── anomaly_detection/      # LSTM Autoencoder and anomaly detection
+│   ├── fault_diagnosis/        # Fault diagnosis
+│   ├── intelligent_maintenance/ # RUL estimation, SOP resolution, knowledge base
+│   ├── streaming/              # Rolling buffer and dataset replay
+│   └── pipeline.py             # Runs the pipeline on all datasets
 │
-├── APP/                      # Streamlit application
-│   ├── application.py        # Dashboard entry point
-│   ├── mailer.py             # Email alerts (Brevo / Gmail SMTP)
-│   ├── data_utils.py         # Dataset detection and preparation
-│   ├── results_loader.py     # Loads pipeline results and SOP documents
-│   ├── theme.py              # Styling and chart theme
-│   ├── faiss_retriever.py    # Optional semantic SOP search
-│   └── static/videos/        # Intro clips per dataset
+├── APP/                        # Streamlit application
+│   ├── application.py          # Dashboard entry point
+│   ├── mailer.py               # Email alerts (Brevo / Gmail SMTP)
+│   ├── data_utils.py           # Dataset detection and preparation
+│   ├── results_loader.py       # Loads pipeline results and SOP documents
+│   ├── theme.py                # Styling and chart theme
+│   ├── faiss_retriever.py      # Optional semantic SOP search
+│   └── static/videos/          # Intro clips per dataset
 │
-├── out/                      # Per-dataset outputs
+├── out/                        # Per-dataset outputs
 │   ├── pump/
 │   ├── iot/
 │   └── metro/
 │
-├── main.py                   # Runs pipeline, then dashboard
+├── main.py                     # Runs pipeline, then dashboard
 └── requirements.txt
 ```
 
@@ -478,14 +476,12 @@ Runtime verification of each component is **Not yet documented**.
 
 ## 15. Contributors
 
-| Name | Role |
-|---|---|
-| *Not yet documented* | *Not yet documented* |
+| Name |
+|---|
+| Abdelrahman Mohamed Ibrahim |
+| Abdalla Ahmed Abdalla |
+| Faraha Taha Hilal |
+| Esraa Ahmed Masoud |
+| Marium Abdou Awad Allah |
 
 Supervisor: *Not yet documented*
-
----
-
-## 16. License
-
-License: **Not yet specified.** Add a `LICENSE` file and update the badge at the top of this document.
