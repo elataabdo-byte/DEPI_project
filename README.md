@@ -90,7 +90,7 @@ Industrial environments differ in sensor structure, sampling behavior, noise cha
 | Hydroponic IoT | 6: `pH`, `TDS`, `water_level`, `DHT_temp`, `DHT_humidity`, `water_temp` | 262 | 2023-12-25 to 2023-12-26 |
 | Metro (air compressor) | 7: `TP2`, `TP3`, `H1`, `DV_pressure`, `Reservoirs`, `Oil_temperature`, `Motor_current` | 20,051 | 2020-06-04 to 2020-09-01 |
 
-> These figures describe the diagnostic output files, not the full raw datasets.
+
 
 ---
 
@@ -259,7 +259,7 @@ DEPI_project/
 │
 ├── src/                      # ML pipeline stages
 │   ├── common/               # Shared configuration, contracts, paths, I/O
-│   ├── stage1/               # Data preparation
+│   ├── /               # Data preparation
 │   ├── stage2/               # LSTM Autoencoder and anomaly detection
 │   ├── stage3/               # Fault diagnosis
 │   ├── stage4/               # RUL estimation, SOP resolution, knowledge base
@@ -291,9 +291,6 @@ DEPI_project/
 | `APP/` | Dashboard, email alerts, and presentation code |
 | `out/` | Generated artifacts, separated per dataset |
 
-> The location of `data_utils.py`, `results_loader.py`, `theme.py`, and `faiss_retriever.py` is inferred from the imports in `application.py`. Adjust this tree to match your repository.
-
----
 
 ## 9. Technology Stack
 
@@ -314,7 +311,7 @@ Based on the project's `requirements.txt` and the imports in `APP/`:
 
 ## 10. Dashboard
 
-The Streamlit dashboard (`APP/application.py`) is the main user-facing interface.
+The Streamlit dashboard (`app/application.py`) is the main user-facing interface.
 
 **Flow:** landing page (upload a CSV, enter an alert email) → dataset auto-detected (Metro, Pump, or Hydroponics) → short intro video → dashboard. Demo data can be loaded from the sidebar. Light and dark themes are available.
 
@@ -332,11 +329,7 @@ Other features:
 - SOP search uses FAISS retrieval when available, with keyword matching as fallback
 - Charts can be exported as PNG or as a ZIP (requires `kaleido`)
 
-### Dashboard Preview
 
-> Screenshots are not yet added. Place images in `docs/screenshots/` and reference them here.
-
----
 
 ## 11. Installation and Setup
 
@@ -394,7 +387,7 @@ Set these as environment variables, or as Streamlit secrets in `.streamlit/secre
 | `DASHBOARD_URL` | Optional dashboard link included in alerts |
 | `SENTINEL_OUTPUT_BASE` | Folder holding pipeline outputs (set automatically by `main.py`) |
 
-Only one provider is required. **Never commit credentials:** add `.streamlit/secrets.toml` to `.gitignore`.
+
 
 ### Dataset preparation
 
@@ -454,9 +447,9 @@ Computed from the diagnostic output files by comparing `prediction` with the gro
 | Stage 3 – Fault Diagnosis | Documented in project structure |
 | Stage 4 – RUL estimation, SOP resolution, Knowledge Base | Documented in project structure |
 | Streaming (rolling buffer, dataset replay) | Simulated streaming only |
-| Streamlit dashboard | Implemented (`APP/application.py`), two workspaces |
-| Stage 5 – Email alerts (`APP/mailer.py`) | Implemented, sent automatically by the dashboard |
-| Live IoT connectivity | **Not implemented** |
+| Streamlit dashboard | Implemented (`app/application.py`), two workspaces |
+| Stage 5 – Email alerts (`app/mailer.py`) | Implemented, sent automatically by the dashboard |
+ 
 
 Runtime verification of each component is **Not yet documented**.
 
@@ -467,12 +460,9 @@ Runtime verification of each component is **Not yet documented**.
 ### Current limitations
 
 - Streaming is simulated through dataset replay; there is no live sensor connectivity.
-- Metro anomaly detection has low precision (36.3%).
 - The IoT dataset has no ground-truth labels for evaluation.
 
 ### Potential future improvements
-
-> The items below are development opportunities, **not** existing features.
 
 - Live IoT sensor integration
 - Production-grade real-time streaming
